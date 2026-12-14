@@ -2073,3 +2073,158 @@ img.brand-logo {
 @media (max-width: 720px) {
   .hub-teaser-inner { padding: 24px; }
 }
+
+
+/* ============ CAMADA MODERNA (2026) ============ */
+
+/* 1) Propriedades registradas: gradiente animado sem JS */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --glow {
+  syntax: "<percentage>";
+  initial-value: 0%;
+  inherits: false;
+}
+
+/* 2) Tokens em oklch com fallback automatico do navegador */
+:root {
+  --gold-oklch: oklch(84% 0.14 86);
+  --teal-oklch: oklch(78% 0.12 190);
+}
+
+@supports (color: oklch(80% 0.1 90)) {
+  :root {
+    --gold: oklch(84% 0.14 86);
+    --teal: oklch(78% 0.12 190);
+  }
+  :root[data-theme="light"] {
+    --gold: oklch(52% 0.13 86);
+    --teal: oklch(48% 0.10 190);
+  }
+}
+
+/* 3) Borda com gradiente animado no CTA principal */
+.btn-primary {
+  position: relative;
+  background-clip: padding-box;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angle), var(--gold), var(--teal), var(--gold));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: border-spin 5s linear infinite;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before,
+.btn-primary:focus-visible::before {
+  opacity: 1;
+}
+
+@keyframes border-spin {
+  to { --angle: 360deg; }
+}
+
+/* 4) Revelacao por scroll (scroll-driven animations) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hub-cat,
+    .hub-step,
+    .pillar-card,
+    .article-card,
+    .video-card,
+    .faq-item {
+      animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 5) Container queries: cartoes se adaptam ao container, nao a tela */
+.hub-cat-grid,
+.card-grid,
+.article-grid,
+.video-thumb-grid {
+  container-type: inline-size;
+  container-name: grid;
+}
+
+@container grid (max-width: 520px) {
+  .hub-cat,
+  .pillar-card,
+  .article-card {
+    padding: 20px;
+  }
+  .hub-cat img { width: 56px; height: 56px; }
+}
+
+/* 6) Performance: renderizacao sob demanda em blocos longos */
+.hub-cats,
+.hub-steps,
+.hub-faq,
+.latest-articles,
+.home-videos,
+.trust {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
+/* 7) Tipografia com quebra inteligente */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+/* 8) Canvas ambiente do hero da Central */
+.hub-hero {
+  position: relative;
+}
+
+#hub-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* 9) Foco visivel consistente */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 10) Respeito total a movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::before { animation: none; }
+  .hub-cat, .hub-step, .pillar-card, .article-card, .video-card, .faq-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

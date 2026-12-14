@@ -1,6 +1,6 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v7";
+var CACHE_NAME = "tmc-v8";
 
 var PRECACHE_URLS = [
   "./",
@@ -11,6 +11,7 @@ var PRECACHE_URLS = [
   "./gerador.html",
   "./marca.html",
   "./central.html",
+  "./ambient.js",
   "./jogo-responsavel.html",
   "./artigos/5-sinais-de-que-a-sua-tropa-e-das-boas.html",
   "./artigos/primeiro-emprego-7-habitos-que-fazem-diferenca.html",
