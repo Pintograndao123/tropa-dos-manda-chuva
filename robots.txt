@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Este site ainda nao tem dominio proprio definido; ao publicar em um
+# dominio final, adicione a linha abaixo com a URL absoluta do sitemap:
+# Sitemap: https://seu-dominio-exemplo.com/sitemap.xml

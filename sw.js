@@ -1,0 +1,97 @@
+/* Service worker da Tropa dos Manda Chuva — cache versionado.
+   Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
+var CACHE_NAME = "tmc-v7";
+
+var PRECACHE_URLS = [
+  "./",
+  "./index.html",
+  "./conteudo.html",
+  "./ferramentas.html",
+  "./videos.html",
+  "./gerador.html",
+  "./marca.html",
+  "./central.html",
+  "./jogo-responsavel.html",
+  "./artigos/5-sinais-de-que-a-sua-tropa-e-das-boas.html",
+  "./artigos/primeiro-emprego-7-habitos-que-fazem-diferenca.html",
+  "./artigos/como-pedir-aumento-sem-travar.html",
+  "./styles.css",
+  "./config.js",
+  "./app.js",
+  "./conteudo.js",
+  "./ferramentas.js",
+  "./gerador.js",
+  "./icon.svg",
+  "./media/og-cover.jpg",
+  "./brand/logo-mark.svg",
+  "./brand/logo-horizontal-light.svg",
+  "./brand/logo-horizontal-dark.svg",
+  "./brand/logo-mark-mono.svg",
+  "./manifest.webmanifest"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then(function (cache) {
+        return Promise.allSettled(
+          PRECACHE_URLS.map(function (url) {
+            return cache.add(url);
+          })
+        );
+      })
+      .then(function () {
+        return self.skipWaiting();
+      })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches
+      .keys()
+      .then(function (keys) {
+        return Promise.all(
+          keys.map(function (key) {
+            if (key !== CACHE_NAME) return caches.delete(key);
+            return undefined;
+          })
+        );
+      })
+      .then(function () {
+        return self.clients.claim();
+      })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  var request = event.request;
+  if (request.method !== "GET") return;
+
+  var url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+      if (cached) return cached;
+
+      return fetch(request)
+        .then(function (response) {
+          if (response && response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE_NAME).then(function (cache) {
+              cache.put(request, copy);
+            });
+          }
+          return response;
+        })
+        .catch(function () {
+          if (request.mode === "navigate") {
+            return caches.match("./index.html");
+          }
+          return new Response("", { status: 504, statusText: "Offline" });
+        });
+    })
+  );
+});

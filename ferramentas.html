@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferramentas — Tropa dos Manda Chuva</title>
+  <meta name="description" content="Calculadora simples de meta de poupança pessoal e checklist interativo de entrevista. Planejamento pessoal, sem recomendação de investimento.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="canonical" href="./ferramentas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ferramentas — Tropa dos Manda Chuva">
+  <meta property="og:description" content="Calcule quanto guardar por mês para a sua meta e prepare-se para a entrevista com o checklist da tropa.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tropa dos Manda Chuva">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ferramentas — Tropa dos Manda Chuva">
+  <meta name="twitter:description" content="Calculadora de meta de poupança pessoal e checklist de entrevista.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Tropa dos Manda Chuva — artigos" href="feed.xml">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem("tmc-theme");
+        if (!t) {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Ferramentas — Tropa dos Manda Chuva",
+    "description": "Calculadora simples de meta de poupanca pessoal e checklist interativo de entrevista.",
+    "inLanguage": "pt-BR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Tropa dos Manda Chuva"
+    }
+  }
+  </script>
+  <meta property="og:image" content="https://humble-dune-m5qm.here.now/media/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tropa dos Manda Chuva — marca e conteúdo">
+  <meta name="twitter:image" content="https://humble-dune-m5qm.here.now/media/og-cover.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Tropa dos Manda Chuva — início">
+      <img class="brand-mark brand-logo" src="brand/logo-mark.svg" alt="" aria-hidden="true">
+      <span class="brand-name">Tropa dos <strong>Manda Chuva</strong></span>
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" id="menu-principal" data-site-nav aria-label="Principal">
+        <a href="./">Início</a>
+        <a href="conteudo.html">Conteúdo</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="ferramentas.html" aria-current="page">Ferramentas</a>
+        <a href="marca.html">Marca</a>
+        <a href="jogo-responsavel.html">Jogo responsável</a>
+        <a href="#links">Links</a>
+        <a href="#transparencia">Transparência</a>
+      </nav>
+      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar para o tema claro">
+        <span aria-hidden="true">◐</span>
+        <span data-theme-label>Tema claro</span>
+      </button>
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="page-head" aria-labelledby="page-title">
+      <p class="eyebrow">Mão na massa</p>
+      <h1 id="page-title">Ferramentas da tropa</h1>
+      <p class="lead">Coisa simples, feita para usar na hora: uma conta rápida para organizar a sua meta de poupança e um checklist para você chegar preparado na entrevista.</p>
+    </section>
+
+    <section class="tools-section" id="meta-de-poupanca" aria-labelledby="calc-title">
+      <div class="tool-panel">
+        <p class="kicker">Planejamento pessoal</p>
+        <h2 id="calc-title">Calculadora de meta de poupança</h2>
+        <p>Informe quanto você quer juntar, quanto já guardou e em quantos meses pretende chegar lá. A calculadora divide o que falta pelo número de meses.</p>
+
+        <form data-calc-form novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="calc-target">Valor alvo (R$)</label>
+              <input id="calc-target" name="target" type="text" inputmode="decimal" placeholder="Ex.: 3000" autocomplete="off">
+              <span class="hint">Quanto você quer juntar no total.</span>
+            </div>
+            <div class="form-field">
+              <label for="calc-saved">Já guardado (R$)</label>
+              <input id="calc-saved" name="saved" type="text" inputmode="decimal" placeholder="Ex.: 500" autocomplete="off">
+              <span class="hint">Pode ser zero, se você está começando.</span>
+            </div>
+            <div class="form-field">
+              <label for="calc-months">Em quantos meses?</label>
+              <input id="calc-months" name="months" type="number" min="1" step="1" placeholder="Ex.: 10" autocomplete="off">
+              <span class="hint">Prazo em meses, a partir de 1.</span>
+            </div>
+          </div>
+
+          <p class="form-error" data-calc-error role="alert"></p>
+          <button type="submit" class="btn btn-primary">Calcular quanto guardar por mês</button>
+        </form>
+
+        <div class="calc-result" data-calc-result hidden aria-live="polite">
+          <p class="result-label">Você precisa guardar por mês</p>
+          <p class="result-value" data-calc-value>R$ 0,00</p>
+          <p class="result-note" data-calc-note></p>
+        </div>
+
+        <p class="notice"><strong>Importante:</strong> esta calculadora é apenas uma divisão simples do seu planejamento pessoal de poupança. Ela não inclui rendimentos, juros ou correção, não considera inflação e <strong>não é recomendação de investimento</strong>. Guardar dinheiro em casa, em conta ou em qualquer outro lugar é uma decisão sua; se tiver dúvidas, busque informação confiável e orientação profissional habilitada.</p>
+      </div>
+    </section>
+
+    <section class="tools-section" id="checklist-entrevista" aria-labelledby="checklist-title">
+      <div class="tool-panel">
+        <p class="kicker">Carreira</p>
+        <h2 id="checklist-title">Checklist de entrevista</h2>
+        <p>Marque cada item conforme você prepara. O progresso fica salvo neste navegador, para você retomar depois — nenhum dado sai do seu aparelho.</p>
+
+        <div class="checklist-progress" aria-hidden="true">
+          <div class="checklist-bar" data-checklist-bar></div>
+        </div>
+        <p class="checklist-count" data-checklist-count role="status" aria-live="polite">Nenhum item marcado ainda.</p>
+
+        <ul class="checklist" data-checklist>
+          <li>
+            <input type="checkbox" id="chk-1">
+            <label for="chk-1"><strong>Pesquise a empresa:</strong> o que ela faz, onde atua e por que você quer trabalhar lá.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-2">
+            <label for="chk-2"><strong>Relia a vaga:</strong> destaque 3 exigências e pense em um exemplo seu para cada uma.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-3">
+            <label for="chk-3"><strong>Prepare o “fale de você”:</strong> versão curta e honesta, em 1 a 2 minutos, sem decorar robozinho.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-4">
+            <label for="chk-4"><strong>Separe documentos e contatos:</strong> currículo atualizado, documentos pedidos e referências, se houver.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-5">
+            <label for="chk-5"><strong>Planeje o traje e o horário:</strong> roupa adequada, saída com margem e endereço confirmado no mapa.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-6">
+            <label for="chk-6"><strong>Anote perguntas para fazer:</strong> rotina da equipe, como é o treinamento e quais são os próximos passos.</label>
+          </li>
+          <li>
+            <input type="checkbox" id="chk-7">
+            <label for="chk-7"><strong>Durma e coma direito na véspera:</strong> entrevista boa começa na noite anterior, não só na hora H.</label>
+          </li>
+        </ul>
+
+        <p class="notice" data-checklist-done hidden><strong>Tropa completa!</strong> Checklist fechado. Agora é só manter a calma, responder ao que perguntarem e mostrar quem você é.</p>
+
+        <button type="button" class="btn btn-ghost" data-checklist-reset>Limpar checklist</button>
+      </div>
+    </section>
+
+
+    <section class="tools-section" id="gerador-roteiro" aria-labelledby="gen-title">
+      <div class="tool-panel">
+        <p class="kicker">Criação de conteúdo</p>
+        <h2 id="gen-title">Gerador de roteiro para Reels e TikTok</h2>
+        <p>Escolha o tema, o formato e o objetivo. O gerador devolve um roteiro curto em três cenas, com legenda e hashtags, para você adaptar antes de gravar.</p>
+        <a class="btn btn-primary" href="gerador.html">Abrir o gerador de roteiro</a>
+      </div>
+    </section>
+
+    <section class="trust" id="transparencia" aria-labelledby="trust-title">
+      <div class="trust-inner">
+        <div class="section-head">
+          <p class="kicker">Transparência</p>
+          <h2 id="trust-title">Antes de clicar, leia isto.</h2>
+        </div>
+        <ul class="trust-list">
+          <li>Este site é um canal de conteúdo e divulgação da Tropa dos Manda Chuva.</li>
+          <li>Links marcados como <strong>parceiro</strong> ou <strong>afiliado</strong> podem gerar comissão para o projeto, sem custo extra para você.</li>
+          <li>Não somos instituição financeira e nada aqui é recomendação de investimento. Investimentos envolvem risco, incluindo a possibilidade de perda do capital.</li>
+          <li>Não prometemos rentabilidade, ganhos garantidos ou resultado financeiro. A calculadora desta página é apenas planejamento pessoal de poupança.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><img class="brand-mark brand-logo" src="brand/logo-mark.svg" alt="" aria-hidden="true"> Tropa dos Manda Chuva</p>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <a href="./">Início</a>
+        <a href="conteudo.html">Conteúdo</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="central.html">Central</a>
+        <a href="gerador.html">Gerador</a>
+        <a href="marca.html">Marca</a>
+      </nav>
+      <p class="footer-meta">© <span data-current-year>2026</span> Tropa dos Manda Chuva. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="ferramentas.js"></script>
+</body>
+</html>

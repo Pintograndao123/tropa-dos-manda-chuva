@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Tropa dos Manda Chuva">
+  <defs>
+    <linearGradient id="hl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131f36"/><stop offset="1" stop-color="#070b14"/></linearGradient>
+    <linearGradient id="hl-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="0.55" stop-color="#f5c451"/><stop offset="1" stop-color="#c9971f"/></linearGradient>
+    <linearGradient id="hl-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8af6e4"/><stop offset="1" stop-color="#1bb8a3"/></linearGradient>
+  </defs>
+  <g transform="translate(10 15)">
+    <rect width="270" height="270" rx="66" fill="url(#hl-bg)"/>
+    <rect x="12" y="12" width="246" height="246" rx="56" fill="none" stroke="url(#hl-gold)" stroke-width="6" opacity="0.55"/>
+    <path d="M69 193 V 110 L 135 168 L 201 110 V 193" fill="none" stroke="url(#hl-gold)" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M135 43 L166 77 L135 110 L104 77 Z" fill="url(#hl-teal)"/>
+    <rect x="70" y="218" width="130" height="11" rx="5.5" fill="url(#hl-gold)"/>
+  </g>
+  <text x="330" y="128" font-family="'Arial Black','Noto Sans',Arial,sans-serif" font-weight="900" font-size="54" letter-spacing="8" fill="#9a6b00">TROPA DOS</text>
+  <text x="330" y="228" font-family="'Arial Black','Noto Sans',Arial,sans-serif" font-weight="900" font-size="96" letter-spacing="1" fill="#0b1220">MANDA CHUVA</text>
+</svg>

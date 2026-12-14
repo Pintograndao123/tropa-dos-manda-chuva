@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Marca mono da Tropa dos Manda Chuva">
+  <rect x="22" y="22" width="468" height="468" rx="106" fill="none" stroke="#0b1220" stroke-width="20"/>
+  <path d="M141 366 V 208 L 256 320 L 371 208 V 366" fill="none" stroke="#0b1220" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 86 L314 148 L256 210 L198 148 Z" fill="#0b1220"/>
+  <rect x="142" y="412" width="228" height="20" rx="10" fill="#0b1220"/>
+</svg>

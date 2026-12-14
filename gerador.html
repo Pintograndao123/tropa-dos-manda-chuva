@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de roteiro — Tropa dos Manda Chuva</title>
+  <meta name="description" content="Gerador simples de roteiro para Reels e TikTok: escolha tema, formato e objetivo e receba gancho, cenas, legenda e hashtags.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="canonical" href="./gerador.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gerador de roteiro — Tropa dos Manda Chuva">
+  <meta property="og:description" content="Tema + formato + objetivo = roteiro curto em 3 cenas para o próximo Reel.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tropa dos Manda Chuva">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gerador de roteiro — Tropa dos Manda Chuva">
+  <meta name="twitter:description" content="Monte um roteiro curto para Reels e TikTok em segundos.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem("tmc-theme");
+        if (!t) {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gerador de roteiro — Tropa dos Manda Chuva",
+    "description": "Gerador local de roteiro curto para Reels e TikTok.",
+    "inLanguage": "pt-BR",
+    "applicationCategory": "EntertainmentApplication",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Tropa dos Manda Chuva"
+    }
+  }
+  </script>
+  <meta property="og:image" content="https://humble-dune-m5qm.here.now/media/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tropa dos Manda Chuva — marca e conteúdo">
+  <meta name="twitter:image" content="https://humble-dune-m5qm.here.now/media/og-cover.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Tropa dos Manda Chuva — início">
+      <img class="brand-mark brand-logo" src="brand/logo-mark.svg" alt="" aria-hidden="true">
+      <span class="brand-name">Tropa dos <strong>Manda Chuva</strong></span>
+    </a>
+    <div class="header-actions">
+      <nav class="site-nav" id="menu-principal" data-site-nav aria-label="Principal">
+        <a href="./">Início</a>
+        <a href="conteudo.html">Conteúdo</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="ferramentas.html" aria-current="page">Ferramentas</a>
+        <a href="marca.html">Marca</a>
+        <a href="jogo-responsavel.html">Jogo responsável</a>
+        <a href="#links">Links</a>
+        <a href="#transparencia">Transparência</a>
+      </nav>
+      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar para o tema claro">
+        <span aria-hidden="true">◐</span>
+        <span data-theme-label>Tema claro</span>
+      </button>
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="page-head" aria-labelledby="page-title">
+      <p class="eyebrow">Criação rápida</p>
+      <h1 id="page-title">Gerador de roteiro</h1>
+      <p class="lead">Escolha o tema, o formato e o objetivo. O gerador monta um roteiro curto de três cenas para Reels e TikTok — original, direto e pronto para adaptar antes de gravar.</p>
+    </section>
+
+    <section class="tools-section" id="gerador" aria-labelledby="gen-title">
+      <div class="tool-panel">
+        <p class="kicker">Roteiro em 3 cenas</p>
+        <h2 id="gen-title">Qual é o tema de hoje?</h2>
+        <p>Preencha os campos e clique em gerar. Tudo acontece neste navegador; nenhum dado sai do seu aparelho.</p>
+
+        <form data-script-form novalidate>
+          <div class="form-grid form-grid-2">
+            <div class="form-field">
+              <label for="script-topic">Tema do vídeo</label>
+              <input id="script-topic" name="topic" type="text" maxlength="70" placeholder="Ex.: boleto, entrevista, trabalho em equipe" autocomplete="off">
+              <span class="hint">Um tema curto, em até 70 caracteres.</span>
+            </div>
+            <div class="form-field">
+              <label for="script-format">Formato</label>
+              <select id="script-format" name="format">
+                <option value="pov">POV</option>
+                <option value="list">Lista de 3</option>
+                <option value="thesis">Tese / opinião</option>
+                <option value="beforeafter">Antes e depois</option>
+              </select>
+              <span class="hint">O formato muda o gancho e a cena do meio.</span>
+            </div>
+            <div class="form-field">
+              <label for="script-goal">Objetivo</label>
+              <select id="script-goal" name="goal">
+                <option value="follow">Ganhar seguidor</option>
+                <option value="comment">Gerar comentário</option>
+                <option value="save">Fazer salvar</option>
+                <option value="tag">Marcar a tropa</option>
+              </select>
+              <span class="hint">A chamada final fica alinhada ao objetivo.</span>
+            </div>
+            <div class="form-field">
+              <label for="script-tone">Tom</label>
+              <select id="script-tone" name="tone">
+                <option value="humor">Humor</option>
+                <option value="direto">Direto</option>
+                <option value="motivacional">Motivacional</option>
+              </select>
+              <span class="hint">Escolha como a tropa fala.</span>
+            </div>
+          </div>
+
+          <div class="topic-suggest" aria-label="Sugestões de tema">
+            <span class="topic-suggest-label">Temas reais para começar:</span>
+            <button type="button" class="topic-chip" data-topic-chip="Pix caiu">Pix caiu</button>
+            <button type="button" class="topic-chip" data-topic-chip="Boleto do cartão">Boleto do cartão</button>
+            <button type="button" class="topic-chip" data-topic-chip="Fila do INSS">Fila do INSS</button>
+            <button type="button" class="topic-chip" data-topic-chip="Metrô atrasado">Metrô atrasado</button>
+            <button type="button" class="topic-chip" data-topic-chip="Entrevista de emprego">Entrevista de emprego</button>
+            <button type="button" class="topic-chip" data-topic-chip="Black Friday">Black Friday</button>
+            <button type="button" class="topic-chip" data-topic-chip="Copa do Mundo">Copa do Mundo</button>
+            <button type="button" class="topic-chip" data-topic-chip="Segunda-feira">Segunda-feira</button>
+          </div>
+
+          <p class="form-error" data-script-error role="alert"></p>
+          <button type="submit" class="btn btn-primary">Gerar roteiro</button>
+        </form>
+
+        <div class="script-output" data-script-output hidden aria-live="polite">
+          <div class="script-blocks" data-script-blocks></div>
+          <div class="script-actions">
+            <button type="button" class="btn btn-primary btn-small" data-script-copy>Copiar roteiro</button>
+            <button type="button" class="btn btn-ghost btn-small" data-script-download>Baixar .txt</button>
+            <span class="copy-status" data-copy-status role="status"></span>
+          </div>
+        </div>
+
+        <p class="notice"><strong>Dica:</strong> o roteiro é um ponto de partida. Fale com as suas palavras, corte o que não combina com você e confira o áudio antes de publicar.</p>
+      </div>
+    </section>
+
+    <section class="trust" id="transparencia" aria-labelledby="trust-title">
+      <div class="trust-inner">
+        <div class="section-head">
+          <p class="kicker">Transparência</p>
+          <h2 id="trust-title">Antes de clicar, leia isto.</h2>
+        </div>
+        <ul class="trust-list">
+          <li>Este site é um canal de conteúdo e divulgação da Tropa dos Manda Chuva.</li>
+          <li>O gerador funciona só no seu navegador, sem cadastro, sem cookies de terceiros e sem enviar o tema para servidor.</li>
+          <li>Links marcados como <strong>parceiro</strong> ou <strong>afiliado</strong> podem gerar comissão para o projeto, sem custo extra para você.</li>
+          <li>Não somos instituição financeira e nada aqui é recomendação de investimento. Não prometemos alcance, viralização ou resultado financeiro.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><img class="brand-mark brand-logo" src="brand/logo-mark.svg" alt="" aria-hidden="true"> Tropa dos Manda Chuva</p>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <a href="./">Início</a>
+        <a href="conteudo.html">Conteúdo</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="central.html">Central</a>
+        <a href="gerador.html">Gerador</a>
+        <a href="marca.html">Marca</a>
+      </nav>
+      <p class="footer-meta">© <span data-current-year>2026</span> Tropa dos Manda Chuva. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="gerador.js"></script>
+</body>
+</html>

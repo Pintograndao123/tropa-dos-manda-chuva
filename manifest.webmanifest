@@ -1,0 +1,61 @@
+{
+  "name": "Tropa dos Manda Chuva",
+  "short_name": "Manda Chuva",
+  "description": "Conteudo de humor, carreira e rotina brasileira. Artigos, videos, ferramentas e gerador de roteiro da Tropa dos Manda Chuva.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "entertainment",
+    "lifestyle"
+  ],
+  "shortcuts": [
+    {
+      "name": "Vídeos",
+      "short_name": "Vídeos",
+      "url": "./videos.html",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Gerador de roteiro",
+      "short_name": "Gerador",
+      "url": "./gerador.html",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Marca e logos",
+      "short_name": "Marca",
+      "url": "./marca.html",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

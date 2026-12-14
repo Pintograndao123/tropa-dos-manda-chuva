@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tropa dos Manda Chuva — artigos</title>
+    <link>./</link>
+    <description>Artigos da Tropa dos Manda Chuva sobre carreira, comportamento e humor no corre.</description>
+    <language>pt-BR</language>
+    <atom:link href="./feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 -0300</lastBuildDate>
+    <generator>Site estatico da Tropa dos Manda Chuva</generator>
+    <item>
+      <title>Como pedir aumento sem travar</title>
+      <link>./artigos/como-pedir-aumento-sem-travar.html</link>
+      <guid isPermaLink="false">tmc-como-pedir-aumento-sem-travar-2026-12-14</guid>
+      <description>Prepare os fatos, escolha o momento certo e conduza a conversa com calma. Guia pratico, sem drama.</description>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 -0300</pubDate>
+      <category>Carreira</category>
+    </item>
+    <item>
+      <title>Primeiro emprego: 7 habitos que fazem diferenca</title>
+      <link>./artigos/primeiro-emprego-7-habitos-que-fazem-diferenca.html</link>
+      <guid isPermaLink="false">tmc-primeiro-emprego-7-habitos-2026-12-12</guid>
+      <description>Pontualidade, caderno aberto e pergunta boa valem mais do que curriculo bonito logo no comecinho.</description>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 -0300</pubDate>
+      <category>Carreira</category>
+    </item>
+    <item>
+      <title>5 sinais de que a sua tropa e das boas</title>
+      <link>./artigos/5-sinais-de-que-a-sua-tropa-e-das-boas.html</link>
+      <guid isPermaLink="false">tmc-5-sinais-tropa-das-boas-2026-12-10</guid>
+      <description>Equipe boa nao e a perfeita: e a que segura o BO junto, comemora junto e nao abandona ninguem no meio do corre.</description>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 -0300</pubDate>
+      <category>Comportamento</category>
+    </item>
+  </channel>
+</rss>
