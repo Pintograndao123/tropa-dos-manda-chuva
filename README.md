@@ -126,3 +126,12 @@ Não inclua servidor, banco de dados nem dependências: qualquer hospedagem est�
 - O texto não afirma que o projeto é instituição financeira nem faz recomendação de investimento — investimentos envolvem risco, incluindo perda do capital.
 - Nenhum nome, foto ou conteúdo de terceiros é usado; artigos são textos originais da marca.
 - Para promoções com prêmio (rifa/sorteio), publique um regulamento à parte e somente depois da autorização exigida (no Brasil, SPA/MF conforme o caso).
+
+## Atualizacao v3 — hero em video + gateway
+
+- A demo WebGL foi substituida por um video de fundo em loop perfeito gerado por codigo (Three.js -> frames -> ffmpeg): `assets/video/hero-loop.mp4` (1280x720, 8 s, 24 fps, H.264) com poster `hero-poster.jpg`. Rodas, moedas e notas com loop sem corte.
+- Painel glass "Gateway da Tropa" no hero: explica que o clique leva direto para a BBB5 e que o projeto recebe comissao de indicacao.
+- Logo do cabecalho agora e link afiliado (`data-cta`), assim como todos os CTAs.
+- Faixa de confianca (link rastreado, publicidade identificada, 18+, nunca pedimos dados, jogo responsavel) e secao "A gente e o caminho" (hub).
+- Novos jogos oficiais Play'n GO (Rich Wilde Tome of Dead, Myth of Dead, Book of Dead Go Collect, Fate of Dead Blitzways) e logo real da PG Soft.
+- O script `slot3d.js` foi removido (nao e mais carregado). `_render.html` (laboratorio de render) ficou fora do deploy.
