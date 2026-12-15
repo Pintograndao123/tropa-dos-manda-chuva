@@ -135,7 +135,8 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cur = 0;
   var autoTimer = null;
-  var paused = false;
+  var stopped = reduce;
+  var suppressClick = false;
 
   function wrapOffset(diff, n) {
     var half = Math.floor(n / 2);
@@ -178,9 +179,9 @@
 
   function startAuto() {
     stopAuto();
-    if (reduce || !cards.length) return;
+    if (stopped || !cards.length) return;
     autoTimer = window.setInterval(function () {
-      if (!paused && !document.hidden && !dialogs.some(function (d) { return d.open; })) go(1);
+      if (!dragging && !cf.matches(":hover, :focus-within") && !document.hidden && !dialogs.some(function (d) { return d.open; })) go(1);
     }, 2600);
   }
   function stopAuto() {
@@ -192,10 +193,19 @@
     layout();
     startAuto();
 
-    cf.addEventListener("pointerenter", function () { paused = true; });
-    cf.addEventListener("pointerleave", function () { paused = false; });
-    cf.addEventListener("focusin", function () { paused = true; });
-    cf.addEventListener("focusout", function () { paused = false; });
+    var toggle = document.getElementById("cf-toggle");
+    function updateToggle() {
+      toggle.setAttribute("aria-label", stopped ? "Retomar rotação" : "Pausar rotação");
+      toggle.textContent = stopped ? "▶" : "Ⅱ";
+    }
+    if (toggle) {
+      updateToggle();
+      toggle.addEventListener("click", function () {
+        stopped = !stopped;
+        updateToggle();
+        startAuto();
+      });
+    }
 
     var prev = document.getElementById("cf-prev");
     var next = document.getElementById("cf-next");
@@ -214,21 +224,28 @@
       if (e.pointerType === "mouse" && e.button !== 0) return;
       startX = e.clientX;
       dragging = true;
-      paused = true;
+      suppressClick = false;
     });
     cf.addEventListener("pointerup", function (e) {
       if (!dragging) return;
       dragging = false;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > 36) go(dx < 0 ? 1 : -1);
-      window.setTimeout(function () { paused = false; }, 900);
+      if (Math.abs(dx) > 36) {
+        suppressClick = true;
+        go(dx < 0 ? 1 : -1);
+      }
     });
-    cf.addEventListener("pointercancel", function () { dragging = false; paused = false; });
+    cf.addEventListener("pointercancel", function () { dragging = false; suppressClick = false; });
 
     // clicar num card lateral traz ele para frente em vez de navegar direto?
     // mantem o link: se for o card ativo, deixa o navegador abrir o link.
     cards.forEach(function (card, i) {
       card.addEventListener("click", function (e) {
+        if (suppressClick && e.detail > 0) {
+          suppressClick = false;
+          e.preventDefault();
+          return;
+        }
         if (i !== cur) {
           e.preventDefault();
           // leva o card clicado para o centro

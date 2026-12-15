@@ -1,6 +1,6 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v17";
+var CACHE_NAME = "tmc-v18";
 
 var PRECACHE_URLS = [
   "./radar/", "./radar/index.html", "./radar/radar.css", "./radar/radar.js", "./radar/anton.ttf",
