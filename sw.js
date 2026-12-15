@@ -1,6 +1,6 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v8";
+var CACHE_NAME = "tmc-v11";
 
 var PRECACHE_URLS = [
   "./",
@@ -28,7 +28,19 @@ var PRECACHE_URLS = [
   "./brand/logo-horizontal-light.svg",
   "./brand/logo-horizontal-dark.svg",
   "./brand/logo-mark-mono.svg",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./bet.css",
+  "./bet.js",
+  "./slot3d.js",
+  "./vendor/three.module.min.js",
+  "./tropa.html",
+  "./assets/bbb/bbb5-icon.png",
+  "./assets/bbb/bbb5-logo.png",
+  "./assets/games/gates-of-olympus.png",
+  "./assets/games/sweet-bonanza.png",
+  "./assets/games/sugar-rush.png",
+  "./assets/games/big-bass-bonanza.png",
+  "./assets/games/book-of-dead.png"
 ];
 
 self.addEventListener("install", function (event) {

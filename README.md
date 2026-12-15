@@ -79,6 +79,15 @@ Abra `config.js` e altere apenas os valores. As chaves são:
 - `marca.html` documenta paleta, tipografia, regras de uso e links de download.
 - Os logos são originais do projeto; não há uso de logo de terceiro como parceria/endosso.
 
+## Landing de Bet (BBB5) — index.html
+
+A home do site agora e a landing de CTA da plataforma BBB5 (link de afiliado no config.js):
+- `index.html` + `bet.css` + `bet.js` + `slot3d.js` (Three.js vendorizado em `vendor/`): hero com slot 3D em WebGL (3 carreteis procedurais, moedas e notas caindo), botao "Girar demo", CTA em todos os pontos.
+- `assets/games/`: miniaturas oficiais das provedoras (Pragmatic Play, Play'n GO) + logos (Pragmatic Play, PG Soft).
+- `assets/bbb/`: marca visual da BBB5 usada como arte de afiliado (icone e banner promocional).
+- Grid de 21 jogos com filtro (View Transitions com escopo), bento de vantagens, passos, FAQ com popover de bonus, CTA fixo mobile, barra de progresso de scroll, animacoes scroll-driven, `@property`, `sibling-index()`, `corner-shape`, `text-box`, `::details-content`, anchor positioning, speculation rules e `@view-transition`.
+- A home antiga de conteudo foi preservada em `tropa.html`.
+
 ## SEO
 
 - Cada página tem `title`, `description`, Open Graph/Twitter próprios, canonical relativo (`./...`), JSON-LD apropriado (WebSite, ItemList, WebPage, Article) e link para o `feed.xml`.

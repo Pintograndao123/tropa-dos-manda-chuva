@@ -1,323 +1,523 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tropa dos Manda Chuva — o canal que manda</title>
-  <meta name="description" content="Conteudo diario de humor, atitude e rotina brasileira. Artigos sobre carreira e comportamento, ferramentas simples e os canais oficiais da Tropa dos Manda Chuva no Instagram e no TikTok.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BBB5 · Slots, Crash e Cassino ao Vivo — Acesso pelo link da Tropa</title>
+  <meta name="description" content="Slots, crash e cassino ao vivo com as maiores provedoras. Bônus diário em dinheiro, Pix na hora e acesso direto pelo link da Tropa. 18+ · Publicidade · Jogue com responsabilidade.">
+  <meta name="theme-color" content="#030a07">
   <link rel="canonical" href="./">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Tropa dos Manda Chuva — o canal que manda">
-  <meta property="og:description" content="Humor, atitude e bastidor em videos curtos, todos os dias. Leia os artigos e use as ferramentas da tropa.">
+  <meta property="og:title" content="BBB5 · O jogo não para">
+  <meta property="og:description" content="Slots, crash e cassino ao vivo. Bônus de até R$ 2.555 no primeiro depósito do dia. Acesso oficial 18+.">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Tropa dos Manda Chuva">
+  <meta property="og:site_name" content="Tropa dos Manda Chuva · BBB5">
+  <meta property="og:image" content="https://pintograndao123.github.io/tropa-dos-manda-chuva/assets/games/gates-of-olympus.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tropa dos Manda Chuva — o canal que manda">
-  <meta name="twitter:description" content="Humor, atitude e bastidor em videos curtos, todos os dias.">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="alternate" type="application/rss+xml" title="Tropa dos Manda Chuva — artigos" href="feed.xml">
-  <script>
-    (function () {
-      try {
-        var t = window.localStorage.getItem("tmc-theme");
-        if (!t) {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Tropa dos Manda Chuva",
-    "description": "Canal de conteudo e entretenimento: humor, carreira e rotina brasileira.",
-    "inLanguage": "pt-BR",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Tropa dos Manda Chuva",
-      "sameAs": [
-        "https://www.instagram.com/famosinhoescalado9/",
-        "https://www.tiktok.com/@famosinhoescalado"
-      ]
-    }
-  }
-  </script>
-  <meta property="og:image" content="https://humble-dune-m5qm.here.now/media/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tropa dos Manda Chuva — marca e conteúdo">
-  <meta name="twitter:image" content="https://humble-dune-m5qm.here.now/media/og-cover.jpg">
-  <script type="speculationrules">
-  {
-    "prefetch": [
-      {
-        "source": "list",
-        "urls": ["central.html", "videos.html", "conteudo.html", "jogo-responsavel.html"],
-        "eagerness": "moderate"
-      }
-    ]
-  }
-  </script>
+  <link rel="icon" href="assets/bbb/bbb5-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bet.css">
+  <script src="config.js"></script>
 </head>
-<body>
-  <div class="age-notice" data-age-notice hidden>
-    <p><strong>18+</strong> · Este site divulga plataformas de apostas. É publicidade: podemos receber comissão pelos links de parceiro. Aposta envolve risco e não é fonte de renda. <a href="jogo-responsavel.html">Jogo responsável e ajuda</a>.</p>
+<body class="bet">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#jogos" style="position:absolute;left:-999px;top:8px;z-index:99;background:#ffd24a;color:#1a1000;padding:10px 16px;border-radius:10px;font-weight:800;" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Pular para os jogos</a>
+
+  <!-- BARRA LEGAL -->
+  <div class="legal-bar">
+    <div class="wrap">
+      <span class="legal-tag"><i class="dot" aria-hidden="true"></i><strong>18+</strong> · Publicidade · Aposta envolve risco e não é fonte de renda</span>
+      <a href="jogo-responsavel.html">Jogo responsável e ajuda</a>
+    </div>
   </div>
 
-  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <!-- HEADER -->
+  <header class="bnav" id="topo">
+    <div class="wrap">
+      <a class="brand-bet" href="./" aria-label="BBB5 — Central da Tropa">
+        <img src="assets/bbb/bbb5-icon.png" alt="" width="54" height="54" aria-hidden="true">
+        <span class="brand-text">
+          <b>BBB5<i>.com</i></b>
+          <span>Central da Tropa</span>
+        </span>
+      </a>
 
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="Tropa dos Manda Chuva — início">
-      <img class="brand-mark brand-logo" src="brand/logo-mark.svg" alt="" aria-hidden="true">
-      <span class="brand-name">Tropa dos <strong>Manda Chuva</strong></span>
-    </a>
-    <div class="header-actions">
-      <nav class="site-nav" id="menu-principal" data-site-nav aria-label="Principal">
-        <a href="./" aria-current="page">Início</a>
-        <a href="conteudo.html">Conteúdo</a>
-        <a href="videos.html">Vídeos</a>
-        <a href="ferramentas.html">Ferramentas</a>
-        <a href="central.html">Central</a>
-        <a href="marca.html">Marca</a>
-        <a href="#links">Links</a>
-        <a href="#transparencia">Transparência</a>
+      <nav class="bet-nav" id="bet-nav" aria-label="Principal">
+        <a href="#jogos">Jogos</a>
+        <a href="#provedoras">Provedoras</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Alternar para o tema claro">
-        <span aria-hidden="true">◐</span>
-        <span data-theme-label>Tema claro</span>
-      </button>
-      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
-        <span aria-hidden="true">☰</span>
-      </button>
+
+      <div class="bnav-actions">
+        <a class="cta cta--sm" data-cta href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">Jogar agora</a>
+        <button type="button" class="nav-burger" data-nav-toggle aria-expanded="false" aria-controls="bet-nav" aria-label="Abrir menu">
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="conteudo-principal">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">Humor · atitude · rotina brasileira</p>
-        <h1 id="hero-title">A tropa que <span>manda chuva.</span></h1>
-        <p class="lead">
-          Vídeos curtos sobre trabalho, rotina e dia a dia. Sem enrolação,
-          sem pose — e com aquele humor de quem vive o corre.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" id="hero-instagram" href="https://www.instagram.com/famosinhoescalado9/" target="_blank" rel="noopener">
-            Seguir no Instagram
-          </a>
-          <a class="btn btn-ghost" id="hero-tiktok" href="https://www.tiktok.com/@famosinhoescalado" target="_blank" rel="noopener">
-            Abrir o TikTok
-          </a>
-          <a class="btn btn-ghost" href="#ultimos-artigos">Ler os artigos</a>
+  <main id="conteudo">
+
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-glow hero-glow--gold" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--lime" aria-hidden="true"></div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Canal parceiro · 18+</p>
+          <h1 id="hero-title">
+            <span class="line">O jogo</span>
+            <span class="line grad">não para.</span>
+          </h1>
+          <p class="lead">
+            Slots, crash e cassino ao vivo das maiores provedoras do mundo.
+            Entra pelo link da Tropa, ativa o bônus do dia e cai no jogo —
+            <strong>direto na BBB5.</strong>
+          </p>
+          <div class="hero-ctas">
+            <a class="cta cta--xl" data-cta href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+              Jogar agora
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="cta cta--ghost cta--xl" href="#jogos">Ver jogos</a>
+          </div>
+          <p class="hero-micro">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg> Pix na hora</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> Bônus diário em dinheiro</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21.1 6.9 14.2 2 9.3l7-1L12 2z"/></svg> Maiores provedoras</span>
+          </p>
         </div>
-        <p class="hero-note">Conteúdo novo toda semana, direto no feed — e artigo novo no site.</p>
-      </div>
-      <div class="hero-brand" aria-hidden="true">
-        <img src="brand/logo-animated.svg" alt="" width="512" height="512">
+
+        <div class="hero-stage" id="slot-stage" aria-label="Slot 3D interativo de demonstração">
+          <span class="stage-tag">Demo · valores ilustrativos</span>
+          <span class="stage-live"><i aria-hidden="true"></i> Ao vivo</span>
+          <canvas id="slot-canvas" aria-hidden="true"></canvas>
+          <div class="stage-fallback" aria-hidden="true">
+            <span class="fb-reel">7</span>
+            <span class="fb-reel">7</span>
+            <span class="fb-reel">7</span>
+          </div>
+          <span class="stage-result" id="demo-result" role="status" aria-live="polite"></span>
+          <div class="stage-controls">
+            <button type="button" class="stage-btn" id="demo-spin" aria-label="Girar o slot de demonstração">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
+              Girar demo
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-group">
-          <span class="ticker-item">NÃO É SORTE. <strong>É MÉTODO.</strong></span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">TROPA QUE ANDA JUNTA</span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">CONTEÚDO NOVO TODO DIA</span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">FUJA DO ÓBVIO</span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">MANDA CHUVA NÃO PEDE LICENÇA</span><span class="ticker-sep">◆</span>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span><b>PRAGMATIC PLAY</b></span><i>◆</i>
+          <span>PLAY'N GO</span><i>◆</i>
+          <span>PG SOFT</span><i>◆</i>
+          <span><b>EVOLUTION</b></span><i>◆</i>
+          <span>SPRIBE</span><i>◆</i>
+          <span>HACKSAW</span><i>◆</i>
+          <span><b>SLOTS</b></span><i>◆</i>
+          <span>CRASH</span><i>◆</i>
+          <span><b>AO VIVO</b></span><i>◆</i>
+          <span>PIX</span><i>◆</i>
+          <span>NETENT</span><i>◆</i>
+          <span>NOLIMIT CITY</span><i>◆</i>
         </div>
-        <div class="ticker-group">
-          <span class="ticker-item">NÃO É SORTE. <strong>É MÉTODO.</strong></span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">TROPA QUE ANDA JUNTA</span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">CONTEÚDO NOVO TODO DIA</span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">FUJA DO ÓBVIO</span><span class="ticker-sep">◆</span>
-          <span class="ticker-item">MANDA CHUVA NÃO PEDE LICENÇA</span><span class="ticker-sep">◆</span>
+        <div class="marquee-group">
+          <span><b>PRAGMATIC PLAY</b></span><i>◆</i>
+          <span>PLAY'N GO</span><i>◆</i>
+          <span>PG SOFT</span><i>◆</i>
+          <span><b>EVOLUTION</b></span><i>◆</i>
+          <span>SPRIBE</span><i>◆</i>
+          <span>HACKSAW</span><i>◆</i>
+          <span><b>SLOTS</b></span><i>◆</i>
+          <span>CRASH</span><i>◆</i>
+          <span><b>AO VIVO</b></span><i>◆</i>
+          <span>PIX</span><i>◆</i>
+          <span>NETENT</span><i>◆</i>
+          <span>NOLIMIT CITY</span><i>◆</i>
         </div>
       </div>
     </div>
 
-    <section class="pillars" id="conteudo" aria-labelledby="pillars-title">
-      <div class="section-head">
-        <p class="kicker">O que você vai ver</p>
-        <h2 id="pillars-title">Três formatos, uma tropa.</h2>
-      </div>
-      <div class="card-grid">
-        <article class="pillar-card">
-          <span class="pillar-number" aria-hidden="true">01</span>
-          <h3>POV do corre</h3>
-          <p>Cenas do trabalho, da rotina corrida e de quem se vira — com o texto na tela e a punchline na hora certa.</p>
-        </article>
-        <article class="pillar-card">
-          <span class="pillar-number" aria-hidden="true">02</span>
-          <h3>Manda Chuva Responde</h3>
-          <p>Perguntas da tropa sobre carreira, grana e atitude, respondidas em vídeo curto e direto.</p>
-        </article>
-        <article class="pillar-card">
-          <span class="pillar-number" aria-hidden="true">03</span>
-          <h3>Tropa no Corre</h3>
-          <p>Bastidor, trend e aquele conteúdo que o grupo manda no privado e vira vídeo.</p>
-        </article>
+    <!-- JOGOS -->
+    <section class="section" id="jogos" aria-labelledby="jogos-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Jogos em destaque</p>
+            <h2 id="jogos-title">Os queridinhos da <em>tropa.</em></h2>
+          </div>
+          <p class="sec-sub">Clica no jogo e cai direto na plataforma. Imagens oficiais das provedoras — disponibilidade conforme a BBB5.</p>
+        </div>
+
+        <div class="chips" role="tablist" aria-label="Filtrar jogos">
+          <button type="button" class="chip is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="chip" data-filter="classicos" role="tab" aria-selected="false">Clássicos</button>
+          <button type="button" class="chip" data-filter="novos" role="tab" aria-selected="false">Lançamentos</button>
+          <button type="button" class="chip" data-filter="bigbass" role="tab" aria-selected="false">Big Bass</button>
+          <button type="button" class="chip" data-filter="serie1000" role="tab" aria-selected="false">Série 1000</button>
+        </div>
+
+        <div class="games-grid" id="games-grid">
+          <a class="game-card game-card--feature" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/gates-of-olympus.png" alt="Gates of Olympus — Pragmatic Play" width="339" height="180" loading="eager" fetchpriority="high" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-badge-hot">Mais jogado</span>
+            <span class="game-info"><strong>Gates of Olympus</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/sweet-bonanza.png" alt="Sweet Bonanza — Pragmatic Play" width="339" height="180" loading="eager" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Sweet Bonanza</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/sugar-rush.png" alt="Sugar Rush — Pragmatic Play" width="339" height="180" loading="eager" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Sugar Rush</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos bigbass" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/big-bass-bonanza.png" alt="Big Bass Bonanza — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Big Bass Bonanza</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/starlight-princess.png" alt="Starlight Princess — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Starlight Princess</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="serie1000" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/gates-of-olympus-1000.png" alt="Gates of Olympus 1000 — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Gates of Olympus 1000</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="serie1000" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/sweet-bonanza-1000.png" alt="Sweet Bonanza 1000 — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Sweet Bonanza 1000</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="serie1000" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/sugar-rush-1000.png" alt="Sugar Rush 1000 — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Sugar Rush 1000</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="bigbass" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/big-bass-splash.png" alt="Big Bass Splash — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Big Bass Splash</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/dog-house-megaways.png" alt="The Dog House Megaways — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>The Dog House Megaways</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/fortune-of-olympus.png" alt="Fortune of Olympus — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-badge-hot">Novo</span>
+            <span class="game-info"><strong>Fortune of Olympus</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/gates-of-gatotkaca.png" alt="Gates of Gatot Kaca — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Gates of Gatot Kaca</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/wisdom-of-athena.png" alt="Wisdom of Athena — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Wisdom of Athena</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/5-lions.png" alt="5 Lions — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>5 Lions</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/gem-horde.png" alt="Gem Horde — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-badge-hot">Novo</span>
+            <span class="game-info"><strong>Gem Horde</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/man-vs-ape.png" alt="Man vs Ape — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-badge-hot">Novo</span>
+            <span class="game-info"><strong>Man vs Ape</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/great-great-ghosts.png" alt="Great Great Ghosts — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-badge-hot">Novo</span>
+            <span class="game-info"><strong>Great Great Ghosts</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="bigbass novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/big-bass-cluster-catch.png" alt="Big Bass Cluster Catch — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Big Bass Cluster Catch</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/sweet-bonanza-xmas-2500.png" alt="Sweet Bonanza Xmas 2500 — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Sweet Bonanza Xmas 2500</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="novos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/genie-triple-wish.png" alt="Genie Triple Wish — Pragmatic Play" width="339" height="180" loading="lazy" decoding="async">
+            <span class="game-prov">Pragmatic Play</span>
+            <span class="game-info"><strong>Genie Triple Wish</strong><span class="game-play">Jogar →</span></span>
+          </a>
+
+          <a class="game-card" data-cta data-cat="classicos" href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            <img src="assets/games/book-of-dead.png" alt="Book of Dead — Play'n GO" width="800" height="286" loading="lazy" decoding="async">
+            <span class="game-prov">Play'n GO</span>
+            <span class="game-info"><strong>Book of Dead</strong><span class="game-play">Jogar →</span></span>
+          </a>
+        </div>
+
+        <div class="games-foot">
+          <span>Imagens oficiais das provedoras. Catálogo e disponibilidade definidos pela plataforma.</span>
+          <a data-cta href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">Ver catálogo completo na BBB5 →</a>
+        </div>
+
+        <div class="mid-cta">
+          <p><strong>Não achou seu jogo?</strong> O catálogo completo, com centenas de títulos das provedoras, está dentro da BBB5.</p>
+          <a class="cta" data-cta href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">Abrir catálogo na BBB5</a>
+        </div>
       </div>
     </section>
 
-    <section class="latest-articles" id="ultimos-artigos" aria-labelledby="latest-title">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="kicker">Do site para o feed</p>
-          <h2 id="latest-title">Últimos artigos</h2>
+    <!-- PROVEDORAS -->
+    <section class="providers" id="provedoras" aria-label="Provedoras de jogos">
+      <div class="wrap">
+        <div class="providers-inner" data-providers>
+          <span class="provider provider--real"><img src="assets/games/provider-pragmatic-play.png" alt="Pragmatic Play" width="157" height="69"></span>
+          <span class="provider">Play'n GO</span>
+          <span class="provider provider--real provider--pgsoft"><img src="assets/games/provider-pgsoft.png" alt="PG Soft" width="240" height="62" loading="lazy"></span>
+          <span class="provider">Evolution</span>
+          <span class="provider">Spribe</span>
+          <span class="provider">Hacksaw</span>
+          <span class="provider">NetEnt</span>
+          <span class="provider">Nolimit City</span>
+          <span class="provider">Relax Gaming</span>
+          <span class="provider">Push Gaming</span>
         </div>
-        <a class="btn btn-ghost btn-small" href="conteudo.html">Ver todos os artigos</a>
-      </div>
-      <div class="article-grid">
-        <a class="article-card" href="artigos/5-sinais-de-que-a-sua-tropa-e-das-boas.html">
-          <span class="article-meta"><span>Comportamento</span><time datetime="2026-12-10">10 dez 2026</time></span>
-          <h3>5 sinais de que a sua tropa é das boas</h3>
-          <p>Equipe boa não é a perfeita: é a que segura o BO junto, comemora junto e não abandona ninguém no meio do corre.</p>
-          <span class="article-read">Ler artigo →</span>
-        </a>
-        <a class="article-card" href="artigos/primeiro-emprego-7-habitos-que-fazem-diferenca.html">
-          <span class="article-meta"><span>Carreira</span><time datetime="2026-12-12">12 dez 2026</time></span>
-          <h3>Primeiro emprego: 7 hábitos que fazem diferença</h3>
-          <p>Pontualidade, caderno aberto e pergunta boa valem mais do que currículo bonito logo no comecinho.</p>
-          <span class="article-read">Ler artigo →</span>
-        </a>
-        <a class="article-card" href="artigos/como-pedir-aumento-sem-travar.html">
-          <span class="article-meta"><span>Carreira</span><time datetime="2026-12-14">14 dez 2026</time></span>
-          <h3>Como pedir aumento sem travar</h3>
-          <p>Prepare os fatos, escolha o momento certo e conduza a conversa com calma. Guia prático, sem drama.</p>
-          <span class="article-read">Ler artigo →</span>
-        </a>
-      </div>
-
-      <div class="tool-callout">
-        <div>
-          <h3>Calculadora de meta de poupança</h3>
-          <p>Quanto guardar por mês para atingir a sua meta? Planejamento pessoal simples, sem rendimento e sem recomendação de investimento.</p>
-        </div>
-        <a class="btn btn-primary" href="ferramentas.html#meta-de-poupanca">Calcular minha meta</a>
+        <p class="provider-note">Marcas, logos e imagens de jogos pertencem aos seus respectivos donos. Disponibilidade conforme a plataforma.</p>
       </div>
     </section>
 
-
-    <section class="home-videos" id="ultimos-videos" aria-labelledby="videos-title">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="kicker">Na tela</p>
-          <h2 id="videos-title">Últimos vídeos</h2>
+    <!-- VANTAGENS -->
+    <section class="section" id="vantagens" aria-labelledby="vantagens-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Por que entrar hoje</p>
+            <h2 id="vantagens-title">A casa joga <em>pesado.</em></h2>
+          </div>
+          <p class="sec-sub">O que a BBB5 destaca na própria promoção. Valores, prazos e regras são definidos pelo regulamento da plataforma.</p>
         </div>
-        <a class="btn btn-ghost btn-small" href="videos.html">Ver todos os vídeos</a>
-      </div>
-      <div class="video-thumb-grid">
-        <a class="video-thumb" href="videos.html#reel-metodo">
-          <img src="media/reel-metodo-cover.jpg" alt="Capa do reel Não é sorte. É método." loading="lazy" width="1080" height="1920">
-          <span class="video-thumb-title">Não é sorte. É método.</span>
-        </a>
-        <a class="video-thumb" href="videos.html#reel-entrevista">
-          <img src="media/reel-entrevista-cover.jpg" alt="Capa do reel Entrevista: 3 respostas que salvam" loading="lazy" width="1080" height="1920">
-          <span class="video-thumb-title">Entrevista: 3 respostas que salvam.</span>
-        </a>
-        <a class="video-thumb" href="videos.html#reel-pov-boleto">
-          <img src="media/reel-pov-boleto-cover.jpg" alt="Capa do reel POV: o boleto venceu" loading="lazy" width="1080" height="1920">
-          <span class="video-thumb-title">POV: o boleto venceu.</span>
-        </a>
-      </div>
-      <div class="tool-callout">
-        <div>
-          <h3>Gerador de roteiro</h3>
-          <p>Escolha um tema e um formato e receba gancho, cenas, legenda e hashtags prontos para gravar o próximo Reel.</p>
-        </div>
-        <a class="btn btn-ghost" href="gerador.html">Abrir o gerador</a>
-      </div>
-    </section>
 
+        <div class="bento">
+          <article class="bento-card bento-card--gold bento-card--wide">
+            <span class="bento-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </span>
+            <p class="bento-num">R$ 2.555<small> no primeiro depósito do dia</small></p>
+            <h3>Bônus de <em>boas-vindas</em></h3>
+            <p>No primeiro depósito do dia, a plataforma credita bônus em dinheiro conforme as regras da promoção. Quanto maior o depósito elegível, maior o bônus — até o teto anunciado.</p>
+            <span class="bento-fine">*Conforme regulamento e disponibilidade da promoção na BBB5.</span>
+          </article>
 
-    <section class="hub-teaser" aria-labelledby="hub-teaser-title">
-      <div class="hub-teaser-inner">
-        <div class="hub-teaser-copy">
-          <p class="kicker">Central de acesso · 18+</p>
-          <h2 id="hub-teaser-title">Quer o link direto?</h2>
-          <p>Uma página só com o acesso, o passo a passo, as perguntas frequentes e as regras do jogo — sem letra miúda.</p>
-        </div>
-        <div class="hub-teaser-actions">
-          <a class="btn btn-primary btn-lg" href="central.html">Abrir a Central</a>
-          <a class="btn btn-ghost btn-lg" href="jogo-responsavel.html">Jogo responsável</a>
+          <article class="bento-card bento-card--lime">
+            <span class="bento-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            </span>
+            <h3>Pix <em>na hora</em></h3>
+            <p>Depósito e saque pelo Pix, direto no navegador ou no app. Sem boleto, sem fila.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14M15 5v14"/><circle cx="6.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3>Slots, crash e <em>ao vivo</em></h3>
+            <p>Dos clássicos como Gates of Olympus, Sweet Bonanza e Book of Dead às mesas com apresentador em tempo real.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+            </span>
+            <h3>Indique e <em>ganhe</em></h3>
+            <p>A plataforma paga por indicação — até R$ 55 por indicado, conforme as regras da campanha.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21.1 6.9 14.2 2 9.3l7-1L12 2z"/></svg>
+            </span>
+            <h3>Agente exclusivo <em>5% de comissão</em></h3>
+            <p>A própria BBB5 anuncia comissão de 5% para agente exclusivo, com ganhos divulgados de até R$ 1.000.000. Se quiser virar agente, é dentro da plataforma.</p>
+            <span class="bento-fine">*Valores e condições conforme regulamento da plataforma.</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="links" id="links" aria-labelledby="links-title">
-      <div class="section-head">
-        <p class="kicker">Canais oficiais</p>
-        <h2 id="links-title">Achar a tropa é fácil.</h2>
-      </div>
-      <div class="link-grid">
-        <a class="social-card" data-link="instagram" id="card-instagram" href="https://www.instagram.com/famosinhoescalado9/" target="_blank" rel="noopener">
-          <span class="social-tag">Instagram</span>
-          <strong class="social-handle" id="instagram-handle">@famosinhoescalado9</strong>
-          <span class="social-desc">Reels, carrossel e bastidor</span>
-          <span class="social-arrow" aria-hidden="true">→</span>
-        </a>
+    <!-- COMO FUNCIONA -->
+    <section class="section" id="como-funciona" aria-labelledby="como-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker">Como funciona</p>
+            <h2 id="como-title">Em <em>3 cliques</em> você tá dentro.</h2>
+          </div>
+          <p class="sec-sub">O link leva direto para a BBB5. Cadastro, bônus e pagamento são feitos dentro da plataforma.</p>
+        </div>
 
-        <a class="social-card" data-link="tiktok" id="card-tiktok" href="https://www.tiktok.com/@famosinhoescalado" target="_blank" rel="noopener">
-          <span class="social-tag">TikTok</span>
-          <strong class="social-handle" id="tiktok-handle">@famosinhoescalado</strong>
-          <span class="social-desc">Vídeos curtos todos os dias</span>
-          <span class="social-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a class="social-card social-card--feature" data-link="affiliate" id="card-affiliate" href="#" target="_blank" rel="noopener sponsored" hidden>
-          <span class="social-tag" id="affiliate-tag">Parceiro indicado</span>
-          <strong class="social-handle" id="affiliate-label">Acessar parceiro</strong>
-          <span class="social-desc" id="affiliate-desc">Link de afiliado identificado</span>
-          <span class="social-arrow" aria-hidden="true">→</span>
-        </a>
+        <div class="steps">
+          <article class="step">
+            <h3>Clica no link</h3>
+            <p>Qualquer botão desta página abre a BBB5 em nova aba, já com o link da Tropa.</p>
+            <span class="step-pill">Sem intermediário</span>
+          </article>
+          <article class="step">
+            <h3>Cria a conta e ativa o bônus</h3>
+            <p>Cadastro, verificação de idade e bônus do dia são feitos dentro da plataforma, seguindo o regulamento.</p>
+            <span class="step-pill">Leva 2 minutos</span>
+          </article>
+          <article class="step">
+            <h3>Escolhe o jogo e gira</h3>
+            <p>Slots, crash ou cassino ao vivo. Defina seu limite e jogue por diversão — sem promessa de ganho.</p>
+            <span class="step-pill">18+ · jogue com limite</span>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="trust" id="transparencia" aria-labelledby="trust-title">
-      <div class="trust-inner">
-        <div class="section-head">
-          <p class="kicker">Transparência</p>
-          <h2 id="trust-title">Antes de clicar, leia isto.</h2>
+    <!-- CTA FINAL -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="wrap">
+        <div class="final-card">
+          <img class="final-logo" src="assets/bbb/bbb5-icon.png" alt="" width="92" height="92" loading="lazy" aria-hidden="true">
+          <button type="button" class="final-bonus bonus-anchor" popovertarget="bonus-pop" aria-controls="bonus-pop">Bônus diário em dinheiro <span aria-hidden="true">ⓘ</span></button>
+          <div id="bonus-pop" class="tip-pop" popover>
+            <strong>Como funciona o bônus</strong>
+            A BBB5 oferece bônus em dinheiro no primeiro depósito do dia, com teto anunciado de até R$ 2.555. Requisitos de aposta, prazo e jogos elegíveis estão no regulamento dentro da plataforma. Bônus não é garantia de lucro — jogue com limite.
+          </div>
+          <h2 id="final-title">O próximo giro é <em>seu.</em></h2>
+          <p>Entra pelo link da Tropa, ativa o bônus do dia e joga na BBB5. Leva menos de 2 minutos.</p>
+          <a class="cta cta--xl" data-cta href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+            Quero jogar agora
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="final-fine">18+ · Publicidade · Aposta envolve risco e não é fonte de renda. Bônus e valores conforme o regulamento da plataforma. Veja <a href="jogo-responsavel.html" style="color:var(--gold);text-decoration:underline;">jogo responsável</a>.</p>
         </div>
-        <ul class="trust-list">
-          <li>Este site é um canal de conteúdo e divulgação da Tropa dos Manda Chuva.</li>
-          <li>Links marcados como <strong>parceiro</strong> ou <strong>afiliado</strong> podem gerar comissão para o projeto, sem custo extra para você.</li>
-          <li>Não somos instituição financeira e nada aqui é recomendação de investimento. Investimentos envolvem risco, incluindo a possibilidade de perda do capital.</li>
-          <li>Não prometemos rentabilidade, ganhos garantidos ou resultado financeiro. Cada pessoa decide com base nos próprios objetivos e, se precisar, com orientação profissional habilitada.</li>
-          <li>Não há cobrança para seguir ou assistir ao conteúdo. Ofertas e promoções, quando existirem, terão regras publicadas à parte.</li>
-          <li><strong>Apostas: 18+.</strong> Divulgamos plataformas de apostas com identificação de publicidade. Não há ganho garantido e a maioria das pessoas perde ao longo do tempo. Veja <a href="jogo-responsavel.html">jogo responsável, riscos e onde buscar ajuda</a>.</li>
-        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="sec-head" style="justify-content:center;text-align:center;">
+          <div>
+            <p class="kicker" style="justify-content:center;">Perguntas frequentes</p>
+            <h2 id="faq-title">O que a tropa <em>pergunta.</em></h2>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>A BBB5 é confiável?</summary>
+            <p>A BBB5 é operada por terceiros e tem termos, regras e licença próprios. Somos um canal parceiro de divulgação: não operamos o site, não processamos pagamentos e não guardamos seus dados. Confira termos, licença e regras de saque dentro da própria plataforma antes de jogar.</p>
+          </details>
+          <details>
+            <summary>Como funciona o bônus de boas-vindas?</summary>
+            <p>O bônus é oferecido pela plataforma e muda conforme a promoção do dia. A BBB5 anuncia até R$ 2.555 no primeiro depósito do dia. Valores, requisitos de aposta, prazos e jogos elegíveis estão no regulamento dentro da própria plataforma — leia antes de ativar.</p>
+          </details>
+          <details>
+            <summary>O link desta página é de afiliado?</summary>
+            <p>Sim. Se você se cadastrar e jogar pelo link da Tropa, podemos receber uma comissão da plataforma — sem custo extra para você e sem mudar o resultado do seu jogo. Isso está identificado como publicidade no topo da página.</p>
+          </details>
+          <details>
+            <summary>Tem garantia de ganhar?</summary>
+            <p>Não, e desconfie de qualquer pessoa que prometa. Slots, crash e cassino são jogos de azar com vantagem matemática da casa: a maior parte das pessoas perde dinheiro no longo prazo. Nunca aposte o que você não pode perder.</p>
+          </details>
+          <details>
+            <summary>Qual a idade mínima para jogar?</summary>
+            <p>18 anos. Este site é conteúdo publicitário para maiores de idade. Se você tem menos de 18 anos, saia desta página. Não autorizamos cadastro de menores.</p>
+          </details>
+          <details>
+            <summary>O jogo virou problema. O que fazer?</summary>
+            <p>Procure ajuda: CVV pelo telefone 188 (24h, gratuito), CAPS pelo SUS, grupos de Jogadores Anônimos e a autoexclusão dentro da própria plataforma. Veja a página de <a href="jogo-responsavel.html">jogo responsável, sinais de alerta e onde buscar apoio</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-brand"><img class="brand-mark brand-logo" src="brand/logo-mark.svg" alt="" aria-hidden="true"> Tropa dos Manda Chuva</p>
-      <nav class="footer-nav" aria-label="Rodapé">
-        <a href="./">Início</a>
-        <a href="conteudo.html">Conteúdo</a>
-        <a href="videos.html">Vídeos</a>
-        <a href="ferramentas.html">Ferramentas</a>
-        <a href="gerador.html">Gerador</a>
-        <a href="central.html">Central</a>
-        <a href="marca.html">Marca</a>
-        <a href="jogo-responsavel.html">Jogo responsável</a>
-      </nav>
-      <p class="footer-meta">© <span data-current-year>2026</span> Tropa dos Manda Chuva. Todos os direitos reservados.</p>
+  <!-- RODAPE -->
+  <footer class="bfooter">
+    <div class="wrap">
+      <div class="bfooter-top">
+        <span class="bfooter-brand">
+          <img src="assets/bbb/bbb5-icon.png" alt="" width="40" height="40" loading="lazy" aria-hidden="true">
+          BBB5 · Central da Tropa
+        </span>
+        <nav class="bfooter-links" aria-label="Rodapé">
+          <a href="#jogos">Jogos</a>
+          <a href="#vantagens">Vantagens</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#faq">FAQ</a>
+          <a href="jogo-responsavel.html">Jogo responsável</a>
+          <a href="central.html">Central</a>
+          <a href="videos.html">Vídeos</a>
+          <a href="marca.html">Marca</a>
+          <a href="tropa.html">Conteúdo da tropa</a>
+        </nav>
+      </div>
+      <p class="bfooter-note">
+        <strong>18+ · Publicidade de apostas.</strong> Este site é um canal parceiro de divulgação da plataforma BBB5 e não opera jogo algum. Links identificados como afiliado podem gerar comissão para o projeto, sem custo extra para você. Aposta envolve risco, pode causar dependência e não é fonte de renda — a maioria das pessoas perde ao longo do tempo. Valores, bônus e imagens de jogos são de responsabilidade das respectivas plataformas e provedoras. Nunca pedimos senha, CPF ou cartão por mensagem. <a href="jogo-responsavel.html">Jogo responsável e ajuda</a>.
+      </p>
+      <p class="bfooter-copy">© <span data-year>2026</span> Tropa dos Manda Chuva · Central de divulgação BBB5. Todos os direitos reservados.</p>
     </div>
   </footer>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <!-- CTA FIXO MOBILE -->
+  <div class="mcta" id="mcta">
+    <a class="cta" data-cta href="https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE" target="_blank" rel="noopener sponsored">
+      Jogar agora na BBB5
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="mcta-note">18+ · Publicidade · Jogue com responsabilidade</p>
+  </div>
+
+  <script type="module" src="slot3d.js"></script>
+  <script src="bet.js" defer></script>
 </body>
 </html>
