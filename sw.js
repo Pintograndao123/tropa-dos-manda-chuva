@@ -1,6 +1,6 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v13";
+var CACHE_NAME = "tmc-v14";
 
 var PRECACHE_URLS = [
   "./",
@@ -40,6 +40,12 @@ var PRECACHE_URLS = [
   "./assets/games/myth-of-dead.png",
   "./assets/games/book-of-dead-go-collect.png",
   "./assets/games/fate-of-dead-blitzways.png",
+  "./hub.css",
+  "./hub.js",
+  "./fx3d.js",
+  "./landing.html",
+  "./landing.css",
+  "./assets/img/gemini-casino-keyart.jpg",
   "./assets/bbb/bbb5-icon.png",
   "./assets/bbb/bbb5-logo.png",
   "./assets/games/gates-of-olympus.png",
