@@ -25,6 +25,8 @@
     });
   }
   wireCtas(document);
+  const destination = document.getElementById("destination");
+  if (destination) destination.textContent = AFF ? new URL(AFF).hostname : "indisponível";
 
   /* 2) catalogo de jogos do dialog (capas oficiais) */
   var GAMES = [

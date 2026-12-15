@@ -1,6 +1,7 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v18";
+var CACHE_PREFIX = "tmc:" + self.registration.scope + ":v";
+var CACHE_NAME = CACHE_PREFIX + "19";
 
 var PRECACHE_URLS = [
   "./radar/", "./radar/index.html", "./radar/radar.css", "./radar/radar.js", "./radar/anton.ttf",
@@ -80,7 +81,7 @@ self.addEventListener("activate", function (event) {
       .then(function (keys) {
         return Promise.all(
           keys.map(function (key) {
-            if (key !== CACHE_NAME) return caches.delete(key);
+            if (key !== CACHE_NAME && (key.startsWith(CACHE_PREFIX) || /^tmc-v[0-9]+$/.test(key))) return caches.delete(key);
             return undefined;
           })
         );
@@ -104,7 +105,7 @@ self.addEventListener("fetch", function (event) {
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+    caches.match(request, { cacheName: CACHE_NAME, ignoreSearch: true }).then(function (cached) {
       if (cached) return cached;
 
       return fetch(request)
@@ -119,7 +120,7 @@ self.addEventListener("fetch", function (event) {
         })
         .catch(function () {
           if (request.mode === "navigate") {
-            return caches.match("./index.html");
+            return caches.match("./index.html", { cacheName: CACHE_NAME });
           }
           return new Response("", { status: 504, statusText: "Offline" });
         });
