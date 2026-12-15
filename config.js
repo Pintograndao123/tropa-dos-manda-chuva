@@ -13,3 +13,14 @@ window.SITE_CONFIG = {
   affiliateLabel: "Acessar plataforma",
   affiliateDesc: "Link de afiliado identificado · joga com responsabilidade",
 };
+
+// Falha fechada: sem URL HTTPS válida, nenhum destino anterior é reutilizado.
+(function (config) {
+  try {
+    var url = new URL(config.affiliate.trim());
+    if (url.protocol !== "https:" || url.username || url.password) throw new Error();
+    config.affiliate = url.href;
+  } catch (_) {
+    config.affiliate = "";
+  }
+})(window.SITE_CONFIG);

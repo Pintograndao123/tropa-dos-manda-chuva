@@ -982,3 +982,15 @@ p { margin: 0; }
     animation: none !important;
   }
 }
+
+.catalog-tools {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.catalog-tools :is(input,select) {border:1px solid var(--line);background:#0b2019;color:#faf8ed;font:inherit;font-size:16px;border-radius:12px;padding:11px 14px;min-width:0;max-width:100%;flex:1 1 170px;color-scheme:dark}
+.catalog-tools input::placeholder {color:#bacbc1}
+.catalog-tools output {color:var(--muted);font-size:.85rem}
+.dg-card[hidden]{display:none}
+[data-cta]:not([href]){pointer-events:none;opacity:.55}
+@media(max-width:1020px){
+  .hx-copy{isolation:isolate;position:relative}
+  .hx-copy::before{content:"";position:absolute;inset:-15% -12%;z-index:-1;background:radial-gradient(ellipse closest-side,#020605ed 0%,#020605b0 63%,transparent);pointer-events:none}
+  .hx-lead{color:#fff;text-shadow:0 1px 4px #000}
+}

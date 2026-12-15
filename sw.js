@@ -1,6 +1,6 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v16";
+var CACHE_NAME = "tmc-v17";
 
 var PRECACHE_URLS = [
   "./radar/", "./radar/index.html", "./radar/radar.css", "./radar/radar.js", "./radar/anton.ttf",
@@ -19,7 +19,6 @@ var PRECACHE_URLS = [
   "./artigos/primeiro-emprego-7-habitos-que-fazem-diferenca.html",
   "./artigos/como-pedir-aumento-sem-travar.html",
   "./styles.css",
-  "./config.js",
   "./app.js",
   "./conteudo.js",
   "./ferramentas.js",
@@ -98,6 +97,11 @@ self.addEventListener("fetch", function (event) {
 
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // Não reativar um destino antigo a partir do cache offline.
+  if (url.pathname === new URL("./config.js", self.registration.scope).pathname) {
+    event.respondWith(fetch(request, { cache: "no-store" }));
+    return;
+  }
 
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then(function (cached) {

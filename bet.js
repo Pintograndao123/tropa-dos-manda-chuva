@@ -8,13 +8,16 @@
   "use strict";
 
   var cfg = window.SITE_CONFIG || {};
-  var AFF =
-    typeof cfg.affiliate === "string" && /^https?:\/\//i.test(cfg.affiliate.trim())
-      ? cfg.affiliate.trim()
-      : "https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE";
+  var AFF = cfg.affiliate || "";
 
   /* 1) link afiliado em todo CTA marcado */
   document.querySelectorAll("[data-cta]").forEach(function (el) {
+    if (!AFF) {
+      el.removeAttribute("href");
+      el.setAttribute("aria-disabled", "true");
+      el.removeAttribute("target");
+      return;
+    }
     el.setAttribute("href", AFF);
     el.setAttribute("target", "_blank");
     el.setAttribute("rel", "noopener sponsored");

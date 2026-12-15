@@ -8,14 +8,17 @@
   "use strict";
 
   var cfg = window.SITE_CONFIG || {};
-  var AFF =
-    typeof cfg.affiliate === "string" && /^https?:\/\//i.test(cfg.affiliate.trim())
-      ? cfg.affiliate.trim()
-      : "https://bbb5005.com/?pid=4131678945&fromPage=AGENCY_ONE";
+  var AFF = cfg.affiliate || "";
 
   /* 1) CTAs */
   function wireCtas(root) {
     (root || document).querySelectorAll("[data-cta]").forEach(function (el) {
+      if (!AFF) {
+        el.removeAttribute("href");
+        el.setAttribute("aria-disabled", "true");
+        el.removeAttribute("target");
+        return;
+      }
       el.setAttribute("href", AFF);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener sponsored");
@@ -58,7 +61,7 @@
     GAMES.forEach(function (g) {
       var a = document.createElement("a");
       a.className = "dg-card";
-      a.href = AFF;
+      if (AFF) a.href = AFF;
       a.target = "_blank";
       a.rel = "noopener sponsored";
       a.setAttribute("data-cta", "");
@@ -83,6 +86,23 @@
     });
     grid.appendChild(frag);
     wireCtas(grid);
+    const term = document.getElementById("game-name");
+    const studio = document.getElementById("game-studio");
+    const count = document.getElementById("game-count");
+    const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+    function filterCatalog() {
+      const query = normalize(term.value);
+      let matches = 0;
+      GAMES.forEach(([slug, name, provider], i) => {
+        const show = (!studio.value || provider === studio.value) && normalize(name).includes(query);
+        grid.children[i].hidden = !show;
+        if (show) matches++;
+      });
+      count.textContent = matches ? matches + (matches === 1 ? " jogo" : " jogos") : "Nenhum jogo encontrado";
+    }
+    term.addEventListener("input", filterCatalog);
+    studio.addEventListener("change", filterCatalog);
+    filterCatalog();
   }
 
   /* 3) dialogs nativos */
