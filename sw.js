@@ -1,8 +1,9 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v14";
+var CACHE_NAME = "tmc-v15";
 
 var PRECACHE_URLS = [
+  "./radar/", "./radar/index.html", "./radar/radar.css", "./radar/radar.js", "./radar/anton.ttf",
   "./",
   "./index.html",
   "./conteudo.html",
@@ -92,7 +93,7 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   var request = event.request;
-  if (request.method !== "GET") return;
+  if (request.method !== "GET" || request.headers.has("range") || request.destination === "video") return;
 
   var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
