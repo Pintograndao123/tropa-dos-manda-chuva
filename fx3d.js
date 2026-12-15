@@ -2,7 +2,7 @@
    fx3d.js — campo 3D ambiente do Hub (Three.js, WebGL)
    Moedas de ouro orbitando + faiscas douradas/lima/teal + brilhos.
    Fica atras do conteudo (canvas em z-index -3), com parallax do
-   ponteiro. Dispara rajada de moedas no clique do CTA (data-burst).
+   ponteiro.
    ============================================================ */
 
 import * as THREE from "./vendor/three.module.min.js";
@@ -14,12 +14,11 @@ if (canvas) init();
 function init() {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   } catch (e) {
     return;
   }
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.25;
@@ -181,23 +180,13 @@ function init() {
     ptr.has = true;
   }, { passive: true });
 
-  /* ---------- burst no CTA ---------- */
-  let burstAt = -100;
-  function burst() {
-    burstAt = performance.now();
-  }
-  document.querySelectorAll("[data-burst]").forEach(function (el) {
-    el.addEventListener("pointerenter", burst);
-    el.addEventListener("click", burst);
-  });
-
   /* ---------- loop ---------- */
   let visible = true;
   let raf = 0;
   let last = 0;
 
   function drawStatic() {
-    update(0, performance.now(), true);
+    update(0, 0, true);
   }
 
   function update(dt, now, isStatic) {
@@ -214,23 +203,20 @@ function init() {
     camera.lookAt(px * 0.35, -py * 0.2, 0);
 
     // moedas
-    const burstAge = (now - burstAt) / 1000;
-    const bursting = burstAge >= 0 && burstAge < 1.6;
     for (let i = 0; i < COIN_N; i++) {
       const d = coinData[i];
       const a = d.ang0 + (isStatic ? 0 : t * d.speed);
-      const rad = d.radius + (bursting ? Math.sin(burstAge * 3.2) * 0.25 * (1 - burstAge / 2) : 0);
+      const rad = d.radius;
       const x = Math.cos(a) * rad;
       const z = Math.sin(a) * rad * 0.55 + d.zJit;
-      const y = d.y + Math.sin(t * 0.5 + d.yPh) * d.yAmp + (bursting ? -burstAge * 0.5 : 0);
+      const y = d.y + Math.sin(t * 0.5 + d.yPh) * d.yAmp;
       dummy.position.set(x, y, z - 2.5);
       dummy.rotation.set(
         d.rx + (isStatic ? 0 : t * d.sx * 0.4),
         d.ry + (isStatic ? 0 : t * d.sy * 0.4),
         d.rz
       );
-      const bs = bursting ? 1 + Math.sin(burstAge * 8) * 0.12 * (1 - burstAge / 1.6) : 1;
-      dummy.scale.setScalar(d.scale * bs);
+      dummy.scale.setScalar(d.scale);
       dummy.updateMatrix();
       coins.setMatrixAt(i, dummy.matrix);
     }
@@ -258,23 +244,30 @@ function init() {
     });
 
     // luzes pulsando
-    warm.intensity = 36 + Math.sin(t * 0.8) * 10 + (bursting ? 26 * (1 - burstAge / 1.6) : 0);
+    warm.intensity = 36 + Math.sin(t * 0.8) * 10;
     limeL.intensity = 22 + Math.sin(t * 0.7 + 1.2) * 8;
-    renderer.toneMappingExposure = 1.25 + (bursting ? 0.3 * Math.sin(burstAge * 4.5) * (1 - burstAge / 1.6) : 0);
+    renderer.toneMappingExposure = 1.25;
 
     renderer.render(scene, camera);
   }
 
+  let elapsed = 0;
+  function paused() { return !visible || document.hidden || document.documentElement.hasAttribute("data-still"); }
   function loop(now) {
-    if (!visible || document.hidden) { raf = 0; return; }
+    if (paused()) { raf = 0; return; }
+    if (now - last < (innerWidth < 760 ? 32 : 16)) {
+      raf = requestAnimationFrame(loop);
+      return;
+    }
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
-    update(dt, now, false);
+    elapsed += dt * 1000;
+    update(dt, elapsed, false);
     raf = window.requestAnimationFrame(loop);
   }
 
   function start() {
-    if (raf) return;
+    if (raf || paused()) return;
     last = performance.now();
     raf = window.requestAnimationFrame(loop);
   }
@@ -292,10 +285,8 @@ function init() {
     if (!document.hidden) start();
   });
 
-  if (reduce.matches) {
-    drawStatic();
-    renderer.render(scene, camera);
-  } else {
-    start();
-  }
+  window.addEventListener("motionchange", start);
+  window.addEventListener("resize", () => { if (paused()) update(0,elapsed,false); });
+  if (paused()) drawStatic();
+  else start();
 }

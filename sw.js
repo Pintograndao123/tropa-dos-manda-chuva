@@ -1,7 +1,7 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
 var CACHE_PREFIX = "tmc:" + self.registration.scope + ":v";
-var CACHE_NAME = CACHE_PREFIX + "19";
+var CACHE_NAME = CACHE_PREFIX + "20";
 
 var PRECACHE_URLS = [
   "./radar/", "./radar/index.html", "./radar/radar.css", "./radar/radar.js", "./radar/anton.ttf",
@@ -42,6 +42,10 @@ var PRECACHE_URLS = [
   "./assets/games/myth-of-dead.png",
   "./assets/games/book-of-dead-go-collect.png",
   "./assets/games/fate-of-dead-blitzways.png",
+  "./assets/games/fortune-tiger.webp",
+  "./assets/games/mermaid-riches.webp",
+  "./assets/games/mystic-potion.webp",
+  "./assets/games/diner-delights.webp",
   "./hub.css",
   "./hub.js",
   "./fx3d.js",

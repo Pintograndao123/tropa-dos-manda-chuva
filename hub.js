@@ -2,7 +2,7 @@
    hub.js — Hub da Tropa (tela unica)
    - injeta o link afiliado em todos os CTAs (config.js)
    - coverflow 3D com capas oficiais (autoplay, swipe, teclado)
-   - dialogs nativos (jogos, bonus, como funciona)
+   - catálogo, regras e transparência em diálogos nativos
    ============================================================ */
 (function () {
   "use strict";
@@ -30,6 +30,10 @@
 
   /* 2) catalogo de jogos do dialog (capas oficiais) */
   var GAMES = [
+    ["fortune-tiger", "Fortune Tiger", "PG Soft", "Tigrinho"],
+    ["mystic-potion", "Mystic Potion", "PG Soft"],
+    ["mermaid-riches", "Mermaid Riches", "PG Soft"],
+    ["diner-delights", "Diner Delights", "PG Soft"],
     ["gates-of-olympus", "Gates of Olympus", "Pragmatic Play"],
     ["sweet-bonanza", "Sweet Bonanza", "Pragmatic Play"],
     ["sugar-rush", "Sugar Rush", "Pragmatic Play"],
@@ -57,37 +61,58 @@
     ["fate-of-dead-blitzways", "Fate of Dead Blitzways", "Play'n GO"]
   ];
 
-  var grid = document.getElementById("dg-grid");
-  if (grid) {
-    var frag = document.createDocumentFragment();
-    GAMES.forEach(function (g) {
-      var a = document.createElement("a");
-      a.className = "dg-card";
-      if (AFF) a.href = AFF;
-      a.target = "_blank";
-      a.rel = "noopener sponsored";
-      a.setAttribute("data-cta", "");
-      var img = document.createElement("img");
-      img.src = "assets/games/" + g[0] + ".png";
-      img.alt = g[1] + " — " + g[2];
+  // O catálogo e o carrossel usam a mesma lista. Nenhuma capa abre o anunciante.
+  const grid = document.getElementById("dg-grid");
+  const cf = document.getElementById("cf");
+  function cover(game, featured) {
+    const [slug,name,studio] = game;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = featured ? "cf-card" : "dg-card";
+    button.setAttribute("aria-label", name + " · " + studio);
+    const img = new Image();
+    img.dataset.src = "assets/games/" + slug + (studio === "PG Soft" ? ".webp" : ".png");
+    img.alt = name + " — " + studio;
+    img.draggable = false;
+    if (!featured) {
       img.loading = "lazy";
-      img.decoding = "async";
-      img.width = 339;
-      img.height = 180;
-      var name = document.createElement("span");
-      name.className = "dg-name";
-      var strong = document.createElement("strong");
-      strong.textContent = g[1];
-      var small = document.createElement("small");
-      small.textContent = g[2];
-      name.appendChild(strong);
-      name.appendChild(small);
-      a.appendChild(img);
-      a.appendChild(name);
-      frag.appendChild(a);
+      img.src = img.dataset.src;
+    }
+    if (slug === "fortune-tiger" && featured) img.fetchPriority = "high";
+    const meta = document.createElement("span");
+    meta.className = featured ? "cf-meta" : "dg-name";
+    const title = document.createElement("strong");
+    title.textContent = name;
+    const provider = document.createElement("small");
+    provider.textContent = studio;
+    meta.append(title,provider);
+    if (featured) {
+      const frame = document.createElement("span");
+      frame.className = "cf-img";
+      frame.append(img);
+      button.append(frame);
+    } else button.append(img);
+    button.append(meta);
+    return button;
+  }
+  // Alterna os estúdios sem criar cópias das capas no DOM.
+  const featured = [0,4,1,24,2,6,3,8,5];
+  const order = featured.concat(GAMES.map((_,i)=>i).filter(i=>!featured.includes(i)));
+  order.forEach(i => cf.append(cover(GAMES[i],true)));
+  if (grid) {
+    GAMES.forEach((game,i) => {
+      const card = cover(game,false);
+      card.addEventListener("click", () => {
+        cur = order.indexOf(i);
+        stopped = true;
+        stopAuto();
+        updateToggle();
+        layout();
+        closeAllDialogs();
+        cards[cur].focus({preventScroll:true});
+      });
+      grid.append(card);
     });
-    grid.appendChild(frag);
-    wireCtas(grid);
     const term = document.getElementById("game-name");
     const studio = document.getElementById("game-studio");
     const count = document.getElementById("game-count");
@@ -96,7 +121,7 @@
       const query = normalize(term.value);
       let matches = 0;
       GAMES.forEach(([slug, name, provider], i) => {
-        const show = (!studio.value || provider === studio.value) && normalize(name).includes(query);
+        const show = (!studio.value || provider === studio.value) && normalize(name + " " + (GAMES[i][3] || "")).includes(query);
         grid.children[i].hidden = !show;
         if (show) matches++;
       });
@@ -104,6 +129,14 @@
     }
     term.addEventListener("input", filterCatalog);
     studio.addEventListener("change", filterCatalog);
+    document.querySelectorAll('[data-open="dlg-jogos"]').forEach(btn => {
+      btn.addEventListener("click", () => {
+        term.value = "";
+        studio.value = btn.dataset.studio || "";
+        filterCatalog();
+        grid.parentElement.scrollTop = 0;
+      });
+    });
     filterCatalog();
   }
 
@@ -132,12 +165,13 @@
   });
 
   /* 4) coverflow 3D */
-  var cf = document.getElementById("cf");
+
   var cards = cf ? Array.prototype.slice.call(cf.querySelectorAll(".cf-card")) : [];
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cur = 0;
   var autoTimer = null;
   var stopped = reduce;
+  var updateToggle;
   var suppressClick = false;
 
   function wrapOffset(diff, n) {
@@ -148,6 +182,8 @@
   }
 
   function layout() {
+    document.getElementById("cf-pos").textContent = String(cur+1).padStart(2,"0") + " / " + cards.length;
+    document.documentElement.dataset.studio = GAMES[order[cur]][2] === "PG Soft" ? "pg" : "other";
     var n = cards.length;
     if (!n) return;
     var vis = 2; // cards visiveis para cada lado
@@ -155,6 +191,12 @@
       var off = wrapOffset(i - cur, n);
       var abs = Math.abs(off);
       var hidden = abs > vis;
+      if (hidden && card.hidden) return;
+      card.hidden = hidden;
+      if (!hidden) {
+        const image = card.querySelector("img");
+        if (!image.hasAttribute("src")) image.src = image.dataset.src;
+      }
       var x = off * 30; // % da largura do card
       var z = -abs * 140;
       var ry = off * -26;
@@ -168,15 +210,18 @@
       card.style.zIndex = String(10 - abs);
       card.classList.toggle("is-active", off === 0);
       card.setAttribute("aria-hidden", hidden ? "true" : "false");
-      if (hidden) card.setAttribute("tabindex", "-1");
-      else card.removeAttribute("tabindex");
+      card.disabled = hidden;
+      card.tabIndex = off === 0 ? 0 : -1;
+      card.setAttribute("aria-current", String(!off));
     });
   }
 
   function go(delta) {
     if (!cards.length) return;
     cur = (cur + delta + cards.length) % cards.length;
+    const keepFocus = cf.contains(document.activeElement);
     layout();
+    if (keepFocus) cards[cur].focus({preventScroll:true});
   }
 
   function startAuto() {
@@ -184,7 +229,7 @@
     if (stopped || !cards.length) return;
     autoTimer = window.setInterval(function () {
       if (!dragging && !cf.matches(":hover, :focus-within") && !document.hidden && !dialogs.some(function (d) { return d.open; })) go(1);
-    }, 2600);
+    }, 5600);
   }
   function stopAuto() {
     if (autoTimer) window.clearInterval(autoTimer);
@@ -196,12 +241,17 @@
     startAuto();
 
     var toggle = document.getElementById("cf-toggle");
-    function updateToggle() {
+    updateToggle = function () {
+      document.documentElement.toggleAttribute("data-still",stopped);
+      window.dispatchEvent(new Event("motionchange"));
       toggle.setAttribute("aria-label", stopped ? "Retomar rotação" : "Pausar rotação");
       toggle.textContent = stopped ? "▶" : "Ⅱ";
-    }
+    };
     if (toggle) {
       updateToggle();
+      window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", e => {
+        if (e.matches) { stopped = true; updateToggle(); stopAuto(); }
+      });
       toggle.addEventListener("click", function () {
         stopped = !stopped;
         updateToggle();
@@ -228,7 +278,7 @@
       dragging = true;
       suppressClick = false;
     });
-    cf.addEventListener("pointerup", function (e) {
+    window.addEventListener("pointerup", function (e) {
       if (!dragging) return;
       dragging = false;
       var dx = e.clientX - startX;
@@ -239,8 +289,6 @@
     });
     cf.addEventListener("pointercancel", function () { dragging = false; suppressClick = false; });
 
-    // clicar num card lateral traz ele para frente em vez de navegar direto?
-    // mantem o link: se for o card ativo, deixa o navegador abrir o link.
     cards.forEach(function (card, i) {
       card.addEventListener("click", function (e) {
         if (suppressClick && e.detail > 0) {
@@ -254,6 +302,8 @@
           var n = cards.length;
           var off = wrapOffset(i - cur, n);
           go(off);
+        } else {
+          document.querySelector(".hx-ctas [data-open]").click();
         }
       });
     });
