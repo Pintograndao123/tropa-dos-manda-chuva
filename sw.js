@@ -1,6 +1,6 @@
 /* Service worker da Tropa dos Manda Chuva — cache versionado.
    Para publicar uma versao nova, troque CACHE_NAME (ex.: tmc-v2). */
-var CACHE_NAME = "tmc-v11";
+var CACHE_NAME = "tmc-v12";
 
 var PRECACHE_URLS = [
   "./",
@@ -31,9 +31,15 @@ var PRECACHE_URLS = [
   "./manifest.webmanifest",
   "./bet.css",
   "./bet.js",
-  "./slot3d.js",
   "./vendor/three.module.min.js",
   "./tropa.html",
+  "./assets/video/hero-poster.jpg",
+  "./assets/games/provider-pgsoft.png",
+  "./assets/games/provider-pragmatic-play.png",
+  "./assets/games/rich-wilde-and-the-tome-of-dead.png",
+  "./assets/games/myth-of-dead.png",
+  "./assets/games/book-of-dead-go-collect.png",
+  "./assets/games/fate-of-dead-blitzways.png",
   "./assets/bbb/bbb5-icon.png",
   "./assets/bbb/bbb5-logo.png",
   "./assets/games/gates-of-olympus.png",

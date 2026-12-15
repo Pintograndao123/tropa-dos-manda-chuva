@@ -222,6 +222,30 @@
     }, 1100);
   });
 
+
+  /* 7b) video do hero: autoplay resiliente + pausa fora da tela (economia de bateria) */
+  var heroVideo = document.getElementById("hero-video");
+  if (heroVideo) {
+    var playVideo = function () {
+      var pr = heroVideo.play();
+      if (pr && typeof pr.catch === "function") pr.catch(function () {});
+    };
+    playVideo();
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) playVideo();
+          else heroVideo.pause();
+        });
+      }, { threshold: 0.1 });
+      vio.observe(heroVideo);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) heroVideo.pause();
+      else playVideo();
+    });
+  }
+
   /* 8) ano no rodape */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
